@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soy Tu Amigo - Apoyo para adolescentes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Soy Tu Amigo 🤗</h1>
+        <nav>
+            <ul>
+                <li><a href="#inicio" class="active">Inicio</a></li>
+                <li><a href="#ejercicios">Ejercicios</a></li>
+                <li><a href="#dibujo">Expresión Artística</a></li>
+                <li><a href="#diario">Mi Diario</a></li>
+                <li><a href="#chat">Habla con Ami</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="section active">
+            <div class="container">
+                <h2>Bienvenido a Soy Tu Amigo 🌈</h2>
+                <p>Un espacio seguro para expresarte, encontrar apoyo y desarrollar herramientas para tu bienestar emocional. ¡Estamos aquí para ti! 💖</p>
+                <div class="cards">
+                    <div class="card" onclick="showSection('ejercicios')">
+                        <div class="card-icon">🧘</div>
+                        <h3>Ejercicios</h3>
+                        <p>Actividades para mejorar tu bienestar emocional y mental.</p>
+                    </div>
+                    <div class="card" onclick="showSection('dibujo')">
+                        <div class="card-icon">🎨</div>
+                        <h3>Expresión Artística</h3>
+                        <p>Dibuja y expresa tus emociones libremente.</p>
+                    </div>
+                    <div class="card" onclick="showSection('chat')">
+                        <div class="card-icon">💬</div>
+                        <h3>Habla con Ami</h3>
+                        <p>Conversa con nuestra psicóloga virtual sobre lo que sientes. 💬</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ejercicios" class="section">
+            <div class="container">
+                <h2>Ejercicios para el Bienestar</h2>
+                <div class="exercise-list">
+                    <div class="exercise">
+                        <h3>🧘 Respiración Consciente</h3>
+                        <p>Inhala por 4 segundos, mantén por 4 segundos, exhala por 6 segundos.</p>
+                        <button class="start-btn" onclick="startBreathingExercise()">Comenzar</button>
+                        <div id="breathing-exercise" class="exercise-content hidden">
+                            <div id="breathing-circle"></div>
+                            <div id="breathing-text">Prepárate...</div>
+                        </div>
+                    </div>
+                    <div class="exercise">
+                        <h3>🙏 Gratitud Diaria</h3>
+                        <p>Escribe tres cosas por las que te sientas agradecido hoy.</p>
+                        <div class="gratitude-form">
+                            <textarea placeholder="1. Estoy agradecido por..."></textarea>
+                            <textarea placeholder="2. Estoy agradecido por..."></textarea>
+                            <textarea placeholder="3. Estoy agradecido por..."></textarea>
+                            <button>Guardar</button>
+                        </div>
+                    </div>
+                    <div class="exercise">
+                        <h3>🌈 Visualización Positiva</h3>
+                        <p>Imagina un lugar donde te sientas seguro y en paz.</p>
+                        <button class="start-btn" onclick="startVisualization()">Comenzar</button>
+                        <div id="visualization-exercise" class="exercise-content hidden">
+                            <img src="peaceful-place.svg" alt="Lugar tranquilo" class="peaceful-image">
+                            <div class="music-selection">
+                                <h4>Elige una música que te relaje:</h4>
+                                <select id="music-selection">
+                                    <option value="nature">Sonidos de la Naturaleza 🌳</option>
+                                    <option value="rain">Lluvia Suave 🌧️</option>
+                                    <option value="ocean">Olas del Mar 🌊</option>
+                                    <option value="piano">Piano Relajante 🎹</option>
+                                    <option value="meditation">Meditación Guiada 🧘‍♀️</option>
+                                </select>
+                                <div class="controls">
+                                    <button id="play-music">▶️ Reproducir</button>
+                                    <button id="stop-music">⏹️ Detener</button>
+                                </div>
+                            </div>
+                            <p class="affirmation">"Estoy seguro/a, estoy en paz, soy capaz de superar cualquier desafío"</p>
+                        </div>
+                    </div>
+                    <div class="exercise">
+                        <h3>🧠 Desafío de Pensamientos</h3>
+                        <p>Identifica y desafía pensamientos negativos reemplazándolos con alternativas más positivas.</p>
+                        <div class="thought-challenge">
+                            <div class="thought-row">
+                                <textarea placeholder="Pensamiento negativo (Ej: 'Nunca podré hacerlo')"></textarea>
+                                <span class="arrow">➡️</span>
+                                <textarea placeholder="Alternativa positiva (Ej: 'Puedo intentarlo y aprender')"></textarea>
+                            </div>
+                            <button class="add-thought">+ Añadir otro pensamiento</button>
+                            <button class="save-thoughts">Guardar progreso</button>
+                        </div>
+                    </div>
+                    <div class="exercise">
+                        <h3>💪 Establecer Metas</h3>
+                        <p>Define pequeñas metas alcanzables para mejorar tu bienestar.</p>
+                        <div class="goals-form">
+                            <div class="goal-item">
+                                <input type="text" placeholder="Mi meta es..." />
+                                <select class="goal-timeframe">
+                                    <option value="today">Para hoy</option>
+                                    <option value="week">Para esta semana</option>
+                                    <option value="month">Para este mes</option>
+                                </select>
+                                <div class="goal-steps">
+                                    <input type="text" placeholder="Paso 1 para lograr mi meta" />
+                                    <input type="text" placeholder="Paso 2 para lograr mi meta" />
+                                </div>
+                                <button class="add-step">+ Añadir paso</button>
+                            </div>
+                            <button class="save-goals">Guardar mis metas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dibujo" class="section">
+            <div class="container">
+                <h2>Expresión Artística</h2>
+                <p>Dibuja libremente lo que sientes. No hay reglas ni juicios.</p>
+                <div class="drawing-tools">
+                    <div class="color-picker">
+                        <input type="color" id="color-picker" value="#000000">
+                        <label for="color-picker">Color</label>
+                    </div>
+                    <div class="brush-size">
+                        <input type="range" id="brush-size" min="1" max="50" value="5">
+                        <label for="brush-size">Tamaño</label>
+                    </div>
+                    <button id="clear-canvas">Limpiar</button>
+                    <button id="save-drawing">Guardar</button>
+                </div>
+                <canvas id="drawing-canvas" width="800" height="500"></canvas>
+                <div class="emotion-tags">
+                    <p>¿Cómo te sientes ahora?</p>
+                    <div class="tags">
+                        <span class="tag">Feliz</span>
+                        <span class="tag">Triste</span>
+                        <span class="tag">Enojado</span>
+                        <span class="tag">Confundido</span>
+                        <span class="tag">Ansioso</span>
+                        <span class="tag">Tranquilo</span>
+                        <span class="tag">Otro</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diario" class="section">
+            <div class="container">
+                <h2>Mi Diario Personal 📔</h2>
+                <p>Este es un espacio seguro para expresar tus pensamientos y sentimientos. Escribir sobre lo que sientes puede ayudarte a procesar tus emociones.</p>
+                
+                <div class="diary-container">
+                    <div class="diary-header">
+                        <input type="date" id="diary-date" />
+                        <select id="mood-selector">
+                            <option value="">¿Cómo te sientes hoy?</option>
+                            <option value="happy">😊 Feliz</option>
+                            <option value="sad">😔 Triste</option>
+                            <option value="angry">😠 Enojado/a</option>
+                            <option value="anxious">😰 Ansioso/a</option>
+                            <option value="calm">😌 Tranquilo/a</option>
+                            <option value="confused">🤔 Confundido/a</option>
+                            <option value="tired">😴 Cansado/a</option>
+                            <option value="excited">🤩 Emocionado/a</option>
+                        </select>
+                    </div>
+                    <textarea id="diary-content" placeholder="Querido diario, hoy me siento..."></textarea>
+                    <div class="diary-footer">
+                        <button id="save-diary">Guardar entrada</button>
+                        <button id="view-entries">Ver entradas anteriores</button>
+                    </div>
+                    <div id="diary-entries" class="hidden">
+                        <h3>Mis entradas anteriores</h3>
+                        <div class="entries-list">
+                            <!-- Las entradas se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                    <div class="diary-motivation">
+                        <p id="motivation-message">💫 Cada día que escribes en tu diario es un paso hacia tu bienestar emocional. ¡Estás progresando! 💪</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="chat" class="section">
+            <div class="container">
+                <h2>Habla con Ami 👩‍⚕️</h2>
+                <p>Ami es nuestra psicóloga virtual que está aquí para escucharte y apoyarte. No es un reemplazo para ayuda profesional, pero puede ofrecerte apoyo y recursos. 💕</p>
+                
+                <div class="preferences-panel">
+                    <h3>Personaliza tu experiencia 🌟</h3>
+                    <div class="preferences-form">
+                        <div class="preference-item">
+                            <label for="user-name">¿Cómo te llamas?</label>
+                            <input type="text" id="user-name" placeholder="Tu nombre" />
+                        </div>
+                        <div class="preference-item">
+                            <label>¿Qué temas te interesan?</label>
+                            <div class="interest-tags">
+                                <span class="interest-tag" data-interest="music">🎵 Música</span>
+                                <span class="interest-tag" data-interest="sports">⚽ Deportes</span>
+                                <span class="interest-tag" data-interest="art">🎨 Arte</span>
+                                <span class="interest-tag" data-interest="books">📚 Libros</span>
+                                <span class="interest-tag" data-interest="games">🎮 Videojuegos</span>
+                                <span class="interest-tag" data-interest="nature">🌳 Naturaleza</span>
+                                <span class="interest-tag" data-interest="tech">💻 Tecnología</span>
+                            </div>
+                        </div>
+                        <button id="save-preferences">Guardar preferencias</button>
+                    </div>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message bot">
+                            <div class="message-content">
+                                <p>Hola, soy Ami, tu amiga y psicóloga virtual 👩‍⚕️. ¿Cómo te sientes hoy? Estoy aquí para escucharte y apoyarte. 💖 Puedes contarme lo que quieras.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <textarea id="user-message" placeholder="Escribe tu mensaje aquí..."></textarea>
+                        <button id="send-message">Enviar</button>
+                    </div>
+                </div>
+                <div class="resources">
+                    <h3>Recursos de Ayuda</h3>
+                    <p>Si necesitas hablar con alguien de inmediato:</p>
+                    <ul>
+                        <li>Línea de Prevención del Suicidio: <strong>988</strong></li>
+                        <li>Chat de Crisis: <a href="https://www.crisistextline.org/" target="_blank">Crisis Text Line</a></li>
+                        <li>Habla con un adulto de confianza: un padre, profesor, consejero escolar o familiar</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Soy Tu Amigo 🤗 - Un espacio seguro para adolescentes</p>
+        <p>Esta aplicación no sustituye la ayuda profesional. Si estás en crisis, busca ayuda inmediata. 🆘</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
